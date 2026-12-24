@@ -456,6 +456,10 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-JK8P6FSTEK');</script>
 <script>(function(){function s(n,p){try{gtag('event',n,p)}catch(e){}}document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="tel:"]');if(a)s('phone_click',{phone_number:a.getAttribute('href').slice(4),link_text:(a.textContent||'').trim().slice(0,60)})},true);document.addEventListener('submit',function(e){var f=e.target;if(!f||f.getAttribute('role')==='search'||/search/i.test(f.id+' '+f.className+' '+(f.action||'')))return;var id=f.id||f.getAttribute('name')||f.className||'form';if(/estimat|calc/i.test(id+' '+(f.action||'')))s('estimator_use',{form_id:id});s('generate_lead',{form_id:id})},true);window.etAB=function(n,v){var k='etab_'+n,x;try{x=localStorage.getItem(k)}catch(e){}if(!x||v.indexOf(x)<0){x=v[Math.floor(Math.random()*v.length)];try{localStorage.setItem(k,x)}catch(e){}}s('ab_view',{experiment:n,variant:x});try{gtag('set','user_properties',{['ab_'+n]:x})}catch(e){}document.documentElement.setAttribute('data-ab-'+n,x);return x}})();</script>
 <style id="fl-fix">main{overflow-wrap:break-word}.bbb-d{display:none!important}.hero-lede{margin-bottom:.4em}.wiz .bath-disclaimer{font-size:.85rem;line-height:1.45;margin:0;padding:14px 24px 18px;color:var(--muted)}.foot .fine{color:#b5cee0}.cols>*,.wrap>*{min-width:0}.srcs a,.res a{overflow-wrap:anywhere}.cols .tbl{max-width:100%}</style>
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
+<link rel="manifest" href="/site.webmanifest">
+<script src="/install.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -674,7 +678,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
       };
       var btn = form.querySelector('button[type="submit"]');
       btn.disabled = true; btn.textContent = 'Sending...';
-      fetch('https://formsubmit.co/ajax/' + dest(), {method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'}, body: JSON.stringify(data)})
+      fetch('https://clients.eyetoad.com/lead/send.php', {method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'}, body: JSON.stringify(data)})
         .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ return {ok:r.ok, j:j}; }); })
         .then(function(res){
           if (res.ok && res.j && res.j.success === 'true'){ form.reset(); show(0); status(st, 'ok', thanks); }
